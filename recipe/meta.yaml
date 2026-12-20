@@ -10,6 +10,8 @@ source:
   sha256: 812203a75343a4584148e22bde9ba4a52798b6820731f764b8daf6dede1a8bcf
   patches:
     - 0001-Check-_DARWIN_FEATURE_ONLY_64_BIT_INODE-in-gfal_srm_.patch
+    # CMake 4 refuses cmake_minimum_required(VERSION 2.6); not yet fixed upstream
+    - 0002-Require-CMake-3.5.patch
 
 build:
   number: 0
