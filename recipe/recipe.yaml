@@ -1,0 +1,64 @@
+schema_version: 1
+
+context:
+  name: srm-ifce
+  version: "1.24.8"
+
+package:
+  name: srm-ifce
+  version: ${{ version }}
+
+source:
+  url: https://gitlab.cern.ch/dmc/${{ name }}/-/archive/v${{ version }}/${{ name }}-v${{ version }}.tar.gz
+  sha256: 812203a75343a4584148e22bde9ba4a52798b6820731f764b8daf6dede1a8bcf
+  patches:
+    - 0001-Check-_DARWIN_FEATURE_ONLY_64_BIT_INODE-in-gfal_srm_.patch
+    # CMake 4 refuses cmake_minimum_required(VERSION 2.6); not yet fixed upstream
+    - 0002-Require-CMake-3.5.patch
+
+build:
+  number: 0
+  skip: win
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - cmake
+    - make
+    - pkg-config
+    - sed
+    - gsoap
+  host:
+    - glib
+    - gsoap
+    - openssl
+    - gct
+    - cgsi-gsoap
+  run_exports:
+    - ${{ pin_subpackage(name, lower_bound="x.x.x") }}
+    # Building with a different gsoap version changes the ABI
+    - ${{ pin_compatible('gsoap', upper_bound='x.x.x') }}
+
+tests:
+  - script:
+      - gfal_srm_ifce_version
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Storage Resource Manager Interface
+  description: |
+    srm-ifce is a client side implementation of the
+    [SRMv2 specification](https://sdm.lbl.gov/srm-wg/doc/SRM.v2.2.html) for
+    GFAL and FTS. SRM means Storage Resource Manager Interface, it is a
+    specification of a SOAP interface providing a generic way to manage
+    distributed storage systems.
+  homepage: https://dmc.web.cern.ch/projects-tags/srm-ifce
+  repository: https://gitlab.cern.ch/dmc/srm-ifce
+  documentation: https://dmc-docs.web.cern.ch/dmc-docs/srm-ifce.html
+
+extra:
+  recipe-maintainers:
+    - chrisburr

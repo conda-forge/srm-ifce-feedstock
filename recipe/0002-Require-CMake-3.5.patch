@@ -1,0 +1,25 @@
+From e3489635b44b062dd588eae6e3428665233d4029 Mon Sep 17 00:00:00 2001
+From: Chris Burr <christopher.burr@cern.ch>
+Date: Sun, 20 Dec 2026 20:19:40 +0100
+Subject: [PATCH] Require CMake 3.5
+
+CMake 4 removed compatibility with versions older than 3.5, so configuring fails with "Compatibility with CMake < 3.5 has been removed from CMake".
+---
+ CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 93aca70..2fad7cd 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ ## cmake build script for srm-ifce
+ project (srm-ifce)
+-cmake_minimum_required (VERSION 2.6)
++cmake_minimum_required (VERSION 3.5)
+ message("cmake source dir : ${CMAKE_SOURCE_DIR}")
+ # build type
+ set(CMAKE_BUILD_TYPE "RelWithDebInfo"
+-- 
+2.55.0
+
