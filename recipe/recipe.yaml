@@ -17,7 +17,7 @@ source:
     - 0002-Require-CMake-3.5.patch
 
 build:
-  number: 0
+  number: 1
   skip: win
 
 requirements:
@@ -27,7 +27,7 @@ requirements:
     - ${{ compiler('cxx') }}
     - cmake
     - make
-    - pkg-config
+    - pkgconf
     - sed
     - gsoap
   host:
