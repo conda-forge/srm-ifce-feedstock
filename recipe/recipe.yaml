@@ -27,7 +27,7 @@ requirements:
     - ${{ compiler('cxx') }}
     - cmake
     - make
-    - pkg-config
+    - pkgconf
     - sed
     - gsoap
   host:
