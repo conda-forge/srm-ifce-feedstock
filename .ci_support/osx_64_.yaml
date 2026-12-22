@@ -17,11 +17,11 @@ cxx_compiler:
 cxx_compiler_version:
 - '22'
 gct:
-- 6.2.1705709074
+- 6.2.1794334659
 glib:
 - '2'
 gsoap:
-- 2.8.123
+- 2.8.148
 macos_machine:
 - x86_64-apple-darwin13.4.0
 openssl:
